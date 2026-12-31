@@ -1,6 +1,6 @@
 # PawPal 爪友记｜让狗狗用自己的口吻讲完一次散步
 
-**[上海 2027 · 智能硬件赛道](https://venturedhackathon.com/events/shanghai-2026)　/　报名阶段 · 可交互原型**
+**[上海 2027 · 智能硬件赛道](https://venturedhackathon.com/events/shanghai-2026)**
 
 家人带豆包出门，回来只说“今天走了两公里”。主人更想知道，豆包在哪儿跑了起来？中途停了多久？哪一段值得回看？
 
