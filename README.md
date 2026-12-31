@@ -1,6 +1,10 @@
 # PawPal 爪友记｜让狗狗用自己的口吻讲完一次散步
 
+<<<<<<< HEAD
 **[🐾 在线体验 PawPal](https://pawpal-ai.qingh1008.workers.dev/)**　·　**[上海 2027 · 智能硬件赛道](https://venturedhackathon.com/events/shanghai-2026)**
+=======
+**[上海 2027 · 智能硬件赛道](https://venturedhackathon.com/events/shanghai-2026)**
+>>>>>>> eb83329066a701e7c7e4142e9e76a56036e7f7c8
 
 家人带小狗豆包出门，回来只说“今天走了两公里”。主人更想知道，豆包在哪儿跑了起来？中途停了多久？哪一段值得回看？
 
