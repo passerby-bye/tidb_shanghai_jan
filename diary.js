@@ -87,6 +87,9 @@ function activate(i){
   bars+='<rect x="'+(j*6+2)+'" y="'+(31-h/2)+'" width="4.4" height="'+h+'" rx="2" fill="'+(h>42?'#fa7646':'#326cd8')+'"/>'
  }
  $('#energy').innerHTML=bars
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  $('#storyContent').animate?.([{opacity:.3,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:300,easing:'ease-out'})
+ }
  $('#points').innerHTML=events.length<=12?events.map((_,j)=>'<i class="'+(i===j?'on':'')+'"></i>').join(''):(i+1)+' / '+events.length
  $$('[data-ids]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ids.split(',').map(Number).includes(i)))
  $$('[data-index]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.index)===i))
@@ -108,10 +111,13 @@ function draw(n){
  let l=e.from,h=e.to
  while(l<h){const m=(l+h)>>1;if(rows[m].t<t)l=m+1;else h=m}
  const r=rows[l]
+ $('#motion').style.setProperty('--cursor',100*(t-e.t)/e.seconds+'%')
+ seek.style.setProperty('--played',100*progress/stops.at(-1)+'%')
  $('#pindog').style.left=r.X/8+'%';$('#pindog').style.top=r.Y/5.1+'%';$('#clock').textContent=clock(t)
 }
 function jump(i){stop();const j=(i+events.length)%events.length;draw((stops[j-1]||0)+events[j].seconds*.65)}
 function playIcon(){
+ $('#diary').classList.toggle('playing',playing)
  $('#playDay').innerHTML='<svg viewBox="0 0 24 24"><path fill="currentColor" d="'+(playing?'M5 3h5v18H5zM14 3h5v18h-5z':'M5 2L22 12 5 22Z')+'"/></svg>'
  $('#playDay').setAttribute('aria-label',playing?'暂停轨迹':'播放轨迹')
 }

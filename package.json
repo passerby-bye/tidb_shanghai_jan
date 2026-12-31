@@ -5,7 +5,8 @@
     "three": "0.169.0"
   },
   "scripts": {
-    "build": "node build.cjs"
+    "build": "node build.cjs",
+    "start": "node --env-file-if-exists=.env server.cjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2"

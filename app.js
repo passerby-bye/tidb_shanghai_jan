@@ -20,7 +20,7 @@ function read(){
  return seed.map(a=>[...a])
 }
 let data=read(),who=1,timer,selected=1,locked=false
-const stage=$('#stage'),can=$('canvas'),pop=$('#pop'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
+const stage=$('#stage'),can=$('#scene'),pop=$('#pop'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
 let webgl,dirty=true,entryAt=-5000,flag=0,hoverX=0,hoverY=0,drag={x:0,y:0,r:0},seen=true
 
 function say(t){clearTimeout(timer);$('#info').textContent=t;$('#info').style.opacity=1;timer=setTimeout(()=>$('#info').style.opacity=0,2300)}
@@ -180,3 +180,45 @@ setup()
 
 import {initDiary} from './diary'
 initDiary()
+const pet=$('#pet'),portrait=$('#pet canvas')
+let petted=-1000
+pet.onclick=()=>{
+ petted=performance.now()
+ pet.classList.remove('happy')
+ void pet.offsetWidth
+ pet.classList.add('happy')
+}
+if(!reduce){
+ let face,x=0,y=0,tx=0,ty=0,prev=0,visible=false
+ function pose(t){
+  if(!visible)return
+  requestAnimationFrame(pose)
+  if(t-prev<32)return
+  prev=t
+  x+=(tx-x)*.14;y+=(ty-y)*.14
+  const age=(t-petted)/720
+  face.portrait(t/1000,x,y,age<1?Math.sin(Math.PI*age):0)
+ }
+
+ $('#diary').addEventListener('pointermove',e=>{
+  const r=pet.getBoundingClientRect()
+  tx=Math.tanh((e.clientX-r.left-r.width/2)/240)
+  ty=Math.tanh((e.clientY-r.top-r.height/2)/220)
+ })
+ function fallback(){
+  visible=false;portrait.hidden=true;$('#pet img').hidden=false
+  observer.disconnect()
+ }
+ const observer=new IntersectionObserver(([entry])=>{
+  if(visible===entry.isIntersecting)return
+  visible=entry.isIntersecting
+  if(!visible)return
+  try{
+   face??=studio(portrait,true)
+   portrait.hidden=false;$('#pet img').hidden=true
+   requestAnimationFrame(pose)
+  }catch{fallback()}
+ })
+ portrait.addEventListener('webglcontextlost',fallback)
+ observer.observe(pet)
+}

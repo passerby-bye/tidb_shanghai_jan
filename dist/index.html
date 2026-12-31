@@ -23,7 +23,22 @@
 <button class="white" id="import"><svg viewBox="0 0 24 24"><path d="M12 16V3m-6 6 6-6 6 6M3 15v5h18v-5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>导入轨迹</button>
 </header>
 <div id="dayBody">
-<div class="dayTitle"><div><h1>豆包的一天</h1><div id="tagline"><span id="sampleTag"></span><span id="totals"></span></div></div>
+<div class="dayTitle">
+<div class="landscape" aria-hidden="true">
+<svg class="puff"><use href="#cloud"/></svg><svg class="puff"><use href="#cloud"/></svg>
+<svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none">
+<path fill="#a5d97c" d="M0 73Q180 19 409 85T873 55T1440 49V160H0Z"/>
+<path fill="#cff08b" d="M0 51Q230 107 520 67T1020 76T1440 60V160H0Z"/>
+</svg>
+<svg class="blooms" viewBox="0 0 380 70">
+<use href="#daisy" x="22" y="29" width="27" height="27"/>
+<use href="#grass" x="62" y="34" width="23" height="18"/>
+<use href="#grass" x="272" y="32" width="22" height="20"/>
+<use href="#daisy" x="302" y="22" width="30" height="30"/>
+<use href="#daisy" x="336" y="15" width="18" height="18"/>
+</svg></div>
+<button id="pet" aria-label="摸摸豆包" title="摸摸豆包"><img src="dog0.webp" alt=""><canvas hidden></canvas><b aria-hidden="true">摸摸我</b><span aria-hidden="true">♥</span></button>
+<div class="heading"><h1>豆包的一天</h1><div id="tagline"><span id="sampleTag"></span><span id="totals"></span></div></div>
 <button class="primary story"><svg><use href="#paw"/></svg>生成今日日记</button></div>
 <div class="diaryGrid">
 <div id="atlas">
@@ -41,6 +56,11 @@
 <path d="M0 0H800V48Q533-29 391 67T0 119M0 262Q84 205 195 269T407 241T800 331V510H0Z" fill="#afdf76"/>
 <path d="M-10 84Q134 190 294 65T516 60M41 445Q166 350 215 465T417 445M623 435Q702 370 810 389" stroke="#d7f69c" stroke-width="51" fill="none" stroke-linecap="round"/>
 <use href="#lake"/>
+<g class="duck" stroke-linejoin="round" stroke-linecap="round">
+<path d="M545 302h44m-32 8h23" stroke="white" stroke-width="4"/>
+<g stroke="#483423" stroke-width="2.6"><path fill="#ff983e" d="M557 280l-13 5 13 3Z"/>
+<path fill="#ffda42" d="M565 299c-13-1-16-9-12-20 5-13 23-7 19 7q9 3 17-3-1 18-24 16Z"/>
+<circle cx="560" cy="281" r="1"/><path d="M569 291q4 5 11 0" fill="none"/></g></g>
 <path d="M-27 408Q112 358 153 304C246 133 295 162 420 130S649 129 648 284S432 375 367 362S240 343 142 354M210 171 133-20M647 276 820 231M365 362 318 535" stroke="#fff1bf" fill="none" stroke-width="39"/>
 <use href="#bridge" transform="translate(647 272) rotate(-80)"/><use href="#bridge" transform="translate(495 358) rotate(3)"/>
 <g id="detail"></g><use href="#house" transform="translate(92 320) scale(.84)"/>

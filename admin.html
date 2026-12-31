@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PawPal · 用户管理</title>
+<style>
+@font-face{font-family:bubble;src:url(logo.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#fff9eb;color:#18222a;font:16px/1.6 "Microsoft YaHei",sans-serif}
+header{background:#ade2ff;border-bottom:2px solid;padding:18px 5%;display:flex;align-items:center;gap:16px}
+a{font:36px bubble;color:inherit;text-decoration:none}header small{margin-left:auto}
+main{max-width:1160px;margin:32px auto;padding:0 20px;display:grid;grid-template-columns:320px 1fr;gap:24px;align-items:start}
+section,aside,dialog{background:white;border:2px solid;border-radius:24px;box-shadow:0 4px;padding:24px;min-width:0}
+dialog{width:min(420px,92%);color:inherit}dialog::backdrop{background:#18222a66}
+h1,h2,p{margin:0 0 14px}h1{font-size:25px}h2{font-size:19px}
+button,input{font:inherit;color:inherit;border:2px solid;border-radius:14px;padding:9px 14px;background:white}
+button{font-weight:bold;cursor:pointer;box-shadow:0 2px}button:hover,button.selected{background:#fff2a3}
+button:disabled{opacity:.52;cursor:default}.primary{background:#ffdc39}input,aside button{width:100%;margin:5px 0 12px}input[type=checkbox]{width:auto}
+#owners button{text-align:left;overflow-wrap:anywhere;box-shadow:none}small,#hint{color:#45576a;font-size:14px;display:block}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#identity{display:flex;align-items:center;gap:14px;overflow-wrap:anywhere;flex:1;min-width:0}
+img{width:72px;border-radius:50%;background:#ade2ff;border:2px solid}
+#inputs{background:#e6f6ff;padding:18px;border-radius:18px;margin:22px 0}
+#inputs .row{justify-content:flex-start;margin-bottom:14px}
+article{border-top:1px dashed #aab3bc;padding:18px 0;overflow-wrap:anywhere}article p{margin:10px 0;white-space:pre-wrap}article small{margin-top:8px}
+#msg{color:#94401a;font-weight:bold}#msg:empty{display:none}
+@media(max-width:760px){main{grid-template-columns:1fr;margin:18px auto;padding:0 12px}header small{display:none}section,aside{padding:16px}#owners{max-height:185px;overflow:auto}}
+</style>
+<header><a href="/">PawPal</a><strong>项圈管理台</strong><small>本机管理员　 /　 点击 PawPal 返回首页</small></header>
+<main><aside><h1>用户管理</h1><div id="owners"></div><button class="primary" id="add">＋ 新增主人</button></aside>
+<section><p id="msg" role="status"></p><div id="empty"><img src="icon0.webp" alt=""><h1>给小狗建一份档案</h1><p>先新增主人，填写宠物名和项圈编号，再导入活动记录。没有设备时可填演示编号 DEMO-01。</p></div>
+<div id="panel" hidden><div class="row"><div id="identity"><img src="icon0.webp" alt=""><div><strong id="who"></strong><small id="device"></small></div></div><button id="edit">编辑档案</button></div>
+<div id="inputs"><h2>采集活动</h2><div class="row"><button class="primary" id="sample">合成回放</button><button id="upload">导入 CSV</button><button id="serial">USB 采集 10 秒</button></div>
+<input type="file" accept=".csv" hidden id="file">
+<small>采用首页九列格式。串口需 115200 波特率，逐行输出数据。只保存活动摘要。</small></div>
+<h2>TiDB Link · 活动日记</h2><p id="hint"></p><div id="history"></div></div>
+<small>数据来源　公园路线为合成示例。<a style="font:inherit;text-decoration:underline" href="https://data.mendeley.com/datasets/vxhx934tbn/4" target="_blank" rel="noreferrer">DogMove V4</a> 为待验证数据集，未用于当前结果。</small></section></main>
+<dialog><form><h2>主人与宠物</h2><label>主人昵称<input name="name" required maxlength="40"></label><label>宠物名<input name="dog" required maxlength="40"></label><label>项圈编号<input name="collar" required maxlength="40"></label>
+<label id="toggle"><input name="enabled" type="checkbox"> 启用采集和生成</label><p role="alert"></p>
+<div class="row"><button type="button" id="cancel">取消</button><button class="primary">保存档案</button></div></form></dialog>
+<script type="module" src="admin.js"></script></html>

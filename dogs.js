@@ -112,14 +112,14 @@ function puppy(id){
  })
  return {root,head,eyes,tail,ears}
 }
-export function studio(canvas){
+export function studio(canvas,single=false){
  const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,preserveDrawingBuffer:false})
  const scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,100)
  scene.add(new T.HemisphereLight(0xfffaff,0xffdfcc,1.83))
  for(const [x,y,z,c,b] of [[-4,7,4,0xfff3dc,2.04],[3,4,-4,0xfffaff,2],[4,1,2,0xcce4ff,.53]]){
   const l=new T.DirectionalLight(c,b);l.position.set(x,y,z);scene.add(l)
  }
- const dogs=palette.map((_,i)=>puppy(i))
+ const dogs=single?[puppy(0)]:palette.map((_,i)=>puppy(i))
  function view(w,h,size,y){
   if(canvas.width!==w||canvas.height!==h)renderer.setSize(w,h,false)
   cam.top=size/2;cam.bottom=-size/2;cam.left=-w/h*size/2;cam.right=-cam.left
@@ -158,5 +158,18 @@ export function studio(canvas){
   renderer.render(scene,cam)
   scene.remove(dogs[0].root,dogs[index].root)
  }
- return {solo,frame}
+ function portrait(t,x,y,joy){
+  const {root,head,tail,ears,eyes}=dogs[0]
+  view(360,360,3.96,1.86)
+  if(!root.parent)scene.add(root)
+  root.rotation.y=.42+.16*x
+  root.position.y=.28*joy
+  head.rotation.set(.2*y-.045+.035*Math.cos(4*t)-.18*joy,.39*x-.23,.08*Math.sin(2*t)-.12*x+.22*joy)
+  head.position.y=2.32+.032*Math.sin(4*t)
+  tail.rotation.y=.74*Math.sin(10*t)+.38
+  for(const [i,ear] of ears.entries())ear.rotation.z=(1-2*i)*(.05*Math.cos(t*4)+joy*.65)
+  for(const eye of eyes)eye.scale.y=1-.93*Math.max(joy**4,Math.max(0,Math.cos(1.9*t))**90)
+  renderer.render(scene,cam)
+ }
+ return {solo,frame,portrait}
 }
