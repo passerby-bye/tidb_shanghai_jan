@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="format-detection" content="telephone=no"><meta property="og:title" content="PawPal 爪友记 · 豆包的一天"><meta property="og:description" content="跟着豆包的小脚印回放轨迹，生成它的第一人称日记。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a4e1ff"><title>PawPal 爪友记 · 豆包的一天</title>
+<meta name="description" content="沿着脚印回放狗狗的一天，用项圈动作和位置记录生成日记。">
+<link rel="icon" href="icon0.webp"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="diary.css"></head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+<symbol id="paw" viewBox="0 0 48 48"><g fill="currentColor"><ellipse cx="8" cy="20" rx="5.6" ry="7.7" transform="rotate(-28 8 20)"/><ellipse cx="18.7" cy="10.8" rx="5.55" ry="7.75" transform="rotate(-10 19 11)"/><ellipse cx="31.7" cy="11.7" rx="5.55" ry="7.75" transform="rotate(14 32 12)"/><ellipse cx="41" cy="22.3" rx="5.2" ry="7.4" transform="rotate(28 41 22)"/><path d="M24 21c5.6 0 7.5 4.1 10.5 7.5C44 39 36.3 46.6 29.2 44.1c-4.5-1.6-7-1.9-11.9-.2C8.5 47 3.7 36.9 11.5 29.9 15.7 26 17 21 24 21Z"/></g></symbol>
+<symbol id="cloud" viewBox="0 0 210 76"><path d="M27 75C-19 75-3 30 33 38 34 19 54 9 76 22 100-17 156 3 155 36 175 25 189 40 188 50 217 46 217 75 191 75Z" fill="#fffdf1"/></symbol>
+<symbol id="daisy" viewBox="-25 -25 50 50"><g fill="ivory"><ellipse ry="24" rx="9"/><ellipse ry="24" rx="9" transform="rotate(60)"/><ellipse ry="24" rx="9" transform="rotate(-60)"/></g><circle r="9" fill="#ffbb14"/></symbol>
+<symbol id="grass" viewBox="0 0 42 26"><path d="M8 23 2 11Q4 8 14 16L15 2Q18-3 22 16Q30 6 39 6L29 22Z" fill="#60ba53"/></symbol>
+<symbol id="radio" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="16" cy="16" r="2.2" fill="currentColor"/><path d="M10.5 10Q5 16 10.5 22M21.5 10Q27 16 21.5 22M6 5Q-3 16 6 27M26 5Q35 16 26 27"/></g></symbol>
+</defs></svg>
+<main>
+<section id="diary">
+<header>
+<a href="#diary" class="brand" aria-label="PawPal 爪友记"><svg><use href="#paw"/></svg>PawPal</a>
+<nav><a href="#diary">每日故事</a><a href="#park">相遇乐园</a><a href="#records">关系档案</a><a href="#collar">智能项圈</a></nav>
+<button class="white" id="import"><svg viewBox="0 0 24 24"><path d="M12 16V3m-6 6 6-6 6 6M3 15v5h18v-5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>导入轨迹</button>
+</header>
+<div id="dayBody">
+<div class="dayTitle"><div><h1>豆包的一天</h1><div id="tagline"><span id="sampleTag"></span><span id="totals"></span></div></div>
+<button class="primary story"><svg><use href="#paw"/></svg>生成今日日记</button></div>
+<div class="diaryGrid">
+<div id="atlas">
+<div id="map">
+<svg viewBox="0 0 800 510" id="land" aria-label="今日轨迹示意图">
+<defs>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 40V0H40" fill="none" stroke="#99c6cf" stroke-width="1"/></pattern>
+<g id="oak" stroke="#254337" stroke-width="3.5" stroke-linejoin="round"><ellipse cy="1" rx="34" ry="9" fill="#699751" stroke="none" opacity=".4"/><rect x="-6" y="-34" width="12" height="35" rx="4" fill="#cb7442"/><path d="M0-21C-36-7-48-39-30-54C-32-99 29-96 29-56C53-36 29-9 0-21" fill="#49ae67"/><path d="M-22-56q4-17 20-19" stroke="#8bdd68" stroke-width="8" stroke-linecap="round" fill="none"/></g>
+<g id="spruce" stroke="#1c493d" stroke-width="3.5" stroke-linejoin="round"><ellipse cy="0" rx="30" ry="8" fill="#689d42" stroke="none" opacity=".4"/><rect x="-5" y="-27" width="10" height="27" rx="4" fill="#b86532"/><path d="M-30-18 -14-48 -24-48 0-97 24-48 14-48 30-18Z" fill="#358e61"/><path d="M-10-56 0-78" stroke="#8aca52" stroke-width="6" stroke-linecap="round"/></g>
+<g id="house" stroke="#2e3135" stroke-width="4.5" stroke-linejoin="round"><ellipse rx="63" ry="15" cy="2" fill="#82b853" stroke="none"/><path d="M-49-56V0H48V-56L0-93Z" fill="#fff4c7"/><path d="M21-97H38V-60H21Z" fill="#ff9f54"/><path d="M-67-59 0-111 67-59 55-47 0-89-55-47Z" fill="#ff6956"/><path d="M-12 0V-27Q0-43 12-27V0Z" fill="#a85939"/><circle cy="-61" r="11" fill="#92d8f7"/><path d="M-37-34h14v16h-14Zm60 0h14v16H23Z" fill="#92d8f7"/></g>
+<g id="lake"><path d="M642-35Q536 9 606 89T713 217Q736 258 673 266Q480 262 496 395T328 544" fill="none" stroke="#eff391" stroke-width="104"/><path d="M642-35Q536 9 606 89T713 217Q736 258 673 266Q480 262 496 395T328 544" fill="none" stroke="#6ecbf6" stroke-width="81"/><path d="M625-35Q530 9 600 89T705 217Q720 251 670 255Q470 252 484 400T330 538" stroke="#98e6fe" fill="none" stroke-width="9"/><path d="M618 122h31m-13 12h30M520 319h13m-28 13h25M454 467h24" fill="none" stroke="white" stroke-width="6" stroke-linecap="round"/></g>
+<g id="bridge" stroke="#6a422d" stroke-width="4"><rect x="-62" y="-28" width="124" height="56" rx="7" fill="#e19851"/><path d="M-42-25v49m20-49v49m21-49v49m21-49v49m21-49v49" stroke="#a46237"/><path d="M-65-29H65M-65 28H65" stroke-width="9" stroke-linecap="round"/></g>
+</defs>
+<g id="scenePark"><rect width="800" height="510" fill="#c3eb85"/>
+<path d="M0 0H800V48Q533-29 391 67T0 119M0 262Q84 205 195 269T407 241T800 331V510H0Z" fill="#afdf76"/>
+<path d="M-10 84Q134 190 294 65T516 60M41 445Q166 350 215 465T417 445M623 435Q702 370 810 389" stroke="#d7f69c" stroke-width="51" fill="none" stroke-linecap="round"/>
+<use href="#lake"/>
+<path d="M-27 408Q112 358 153 304C246 133 295 162 420 130S649 129 648 284S432 375 367 362S240 343 142 354M210 171 133-20M647 276 820 231M365 362 318 535" stroke="#fff1bf" fill="none" stroke-width="39"/>
+<use href="#bridge" transform="translate(647 272) rotate(-80)"/><use href="#bridge" transform="translate(495 358) rotate(3)"/>
+<g id="detail"></g><use href="#house" transform="translate(92 320) scale(.84)"/>
+<g font-weight="bold" font-size="21" stroke="#f6ffd9" paint-order="stroke" stroke-width="6" fill="#284b2d" stroke-linejoin="round" text-anchor="middle"><text x="77" y="354">家</text><text x="231" y="231">林荫道</text><text x="490" y="50">大草坪</text><text x="710" y="331">小木桥</text><text x="320" y="458">花园</text></g>
+</g>
+<g id="plain" visibility="hidden"><rect width="800" height="510" fill="#dff5f0"/><rect width="800" height="510" fill="url(#grid)"/></g>
+<g id="tracks" stroke-linecap="round" stroke-linejoin="round" fill="none"></g>
+</svg>
+<div id="dots"></div><div id="pindog"><img alt="豆包当前位置" src="icon0.webp"></div>
+<div id="key">示意路线</div>
+</div>
+<div id="transport"><button id="playDay" aria-label="播放轨迹"></button><input id="seekDay" aria-label="回放进度" type="range" step="1" min="0" max="1000"><time id="clock"></time></div>
+</div>
+<article class="pageLeaf"><div class="dogBy"><img src="icon0.webp" alt="豆包"><div><b>豆包的朋友圈</b><div id="when"></div></div><strong id="pointNo"></strong></div>
+<div id="storyContent"><h3 id="actTitle"></h3><p id="moment"></p></div>
+<div id="motion"><div id="metric"></div><svg viewBox="0 0 380 62" preserveAspectRatio="none" id="energy"></svg><button id="basis">查看判断依据</button></div>
+<div id="navDay"><button id="backDay" aria-label="上一段">‹</button><div id="points"></div><button id="nextDay" aria-label="下一段">›</button></div></article>
+</div>
+<div id="dayEvents" aria-label="活动时间线"></div>
+<div id="dayBottom"><button class="story">查看完整日记</button><a href="#park">去相遇乐园</a></div>
+</div></section>
+
+<section id="park">
+<div class="sky" aria-hidden="true">
+<svg class="cloud c1"><use href="#cloud"/></svg><svg class="cloud c2"><use href="#cloud"/></svg><svg class="cloud c3"><use href="#cloud"/></svg><svg class="cloud c4"><use href="#cloud"/></svg>
+<svg class="meadow" viewBox="0 0 1600 500" preserveAspectRatio="none">
+<path fill="#9cdb65" d="M0 118Q204 16 570 113T1200 103Q1470 10 1600 21V500H0Z"/>
+<path fill="#73c964" d="M0 67q44-34 75 14 36-14 57 23 29-1 43 27l46 58L0 201ZM1600 52q-55-29-84 30-55-22-82 33-50-9-72 40l238 58Z"/>
+<path fill="#75cb68" d="M453 166Q458 108 506 125Q541 48 615 104Q670 79 692 139L699 179Z"/>
+<path fill="#b1e768" d="M0 120Q230 74 545 123T1113 122Q1451 66 1600 107V500H0Z"/>
+<path fill="#c3ee79" d="M0 207Q390 108 850 173Q1255 213 1600 125V500H0Z"/>
+<path fill="#b7e969" d="M0 255Q340 329 826 272T1600 249V500H0Z"/>
+</svg>
+<div id="flowers"></div>
+</div>
+<header>
+<a href="#park" class="brand" aria-label="PawPal 爪友记"><svg><use href="#paw"/></svg>PawPal</a>
+<nav><a href="#diary">每日故事</a><a href="#park">相遇乐园</a><a href="#records">关系档案</a><a href="#collar">智能项圈</a></nav>
+<button class="guide white"><span>?</span>怎么玩</button>
+</header>
+<div class="hero">
+<div class="intro">
+<h1>今天和谁<br><em>交朋友</em><b>？</b></h1>
+<p>让智能项圈记住每次相遇，<br>一起读懂狗狗的社交偏好。</p>
+<button class="primary meet"><svg><use href="#paw"/></svg>模拟相遇</button>
+</div>
+<div id="stage">
+<div class="shade s1"></div><div class="shade s2"></div>
+<div id="fallback"><img src="dog0.webp" alt=""><img id="palPic" src="dog1.webp" alt=""></div>
+<canvas aria-label="戴着智能项圈的豆包和玩伴" id="scene"></canvas>
+<span class="label mine">豆包</span><span class="label theirs">麻薯</span>
+<svg class="heart" viewBox="-5 -6 90 85" aria-hidden="true"><path d="M40 71C29 61 1 42 1 22C1 0 25-6 40 13C56-6 80 0 79 22C79 43 53 61 40 71Z" fill="#ff675b" stroke="currentColor" stroke-linejoin="round" stroke-width="5"/><path d="M12 23Q13 13 22 13" stroke="#fff6e9" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+<svg class="rays" viewBox="0 0 80 80" aria-hidden="true"><path d="M14 27 25 5M33 42 63 22M40 61 64 61" stroke="currentColor" fill="none" stroke-width="7" stroke-linecap="round"/></svg>
+<button id="grab" aria-label="将玩伴拖向豆包，或点一下模拟相遇"></button>
+<div class="impact"></div>
+</div>
+</div>
+<div class="chooser">
+<div class="hint">拖个玩伴来<svg viewBox="0 0 103 50"><path d="M3 8C12 43 66 46 59 20C54-2 20 44 98 32M85 23L99 32 87 44" stroke="currentColor" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div id="friends" aria-label="选择或拖动玩伴"></div>
+</div>
+<a class="scroll" href="#records" aria-label="往下看关系档案"><svg viewBox="0 0 36 26"><path d="M5 6 18 17 31 6" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</section>
+<section id="records" class="lower"><div class="wrap reveal">
+<div class="sectionTitle"><h2>关系档案</h2><span class="badge">本机演示数据</span></div>
+<div class="journal"><div>
+<div class="portraits"><img src="icon0.webp" alt="豆包"><img id="filePic" src="icon1.webp" alt="玩伴"></div>
+<h3 id="duo"></h3><p id="summary"></p>
+<div class="tabs" aria-label="切换关系档案"></div></div>
+<div class="paper"><div class="loghead"><b>相遇手记</b><span id="count"></span></div><ol id="log"></ol>
+<button id="reset">重置演示记录</button></div></div>
+<div class="trait"><div><h3>豆包的社交偏好</h3><p id="traitText"></p></div><div id="stats"></div></div>
+</div></section>
+<section id="collar" class="lower"><div class="wrap reveal">
+<div class="device"><div class="wave"></div><div class="wave w2"></div><div class="strap"></div><div class="tag"><svg><use href="#paw"/></svg><i></i></div></div>
+<div><h2>智能项圈</h2><p class="sub">从日常脚印到相遇手记</p>
+<ol class="steps"><li><strong>记下脚步</strong>计划用项圈 IMU 采动作，配合定位生成每日故事。两枚已授权的项圈靠近时，还能标出遇见玩伴的时刻。</li><li><strong>回看相遇记录</strong>计划把当天的活动片段和主人标注交给 TiDB Link，生成每日故事和相遇提醒。</li><li><strong>亮灯提醒，主人确认</strong>灯光提示主人查看记录。相遇后补记观察，让下次提醒更有依据。</li></ol>
+<button class="primary lab"><svg><use href="#radio"/></svg>体验项圈信号</button>
+<p class="note">概念原型 · 当前使用本地规则，未连接真机或 TiDB Link。</p></div>
+</div></section>
+</main>
+<footer><a class="brand" href="#park"><svg><use href="#paw"/></svg>PawPal</a><span>爪友记 · 宠物社交实验室</span><a href="#diary">回到每日故事</a></footer>
+<dialog id="pop" aria-labelledby="modalTitle"><button aria-label="关闭" class="close">×</button><div id="contents"></div></dialog>
+<div id="info" role="status"></div>
+<script src="main.js"></script>
+</body></html>
+

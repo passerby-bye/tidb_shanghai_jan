@@ -1,0 +1,13 @@
+{
+  "name": "pawpal-web",
+  "private": true,
+  "dependencies": {
+    "three": "0.169.0"
+  },
+  "scripts": {
+    "build": "node build.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
